@@ -1,0 +1,23 @@
+name: Report a problem
+description: Something in Hopgrid does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Leave out personal messages, precise locations and keys.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Hopgrid version and build
+      description: Settings › About › Version, for example 0.1 (80).
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: iPhone or iPad, and iOS version
+  - type: input
+    attributes:
+      label: Radio model and firmware
+      description: For example Wio Tracker L1, companion firmware 1.18.0.
