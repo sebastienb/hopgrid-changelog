@@ -19,9 +19,11 @@ from them by `tools/build_feed.py` and is never edited by hand. hopgrid.app pass
 this repository's `main` branch, so a push is live within a few minutes. A GitHub Action
 rebuilds the file if a push forgot to, and keeps one GitHub Release per release file.
 
-To publish a release:
+Releases are published by the app's own repository: when a change is merged there, a workflow
+waits for the build, reads its number from App Store Connect and pushes the release file and
+the rebuilt `changelog.json` here. To add or correct one by hand:
 
-1. Add `releases/<id>.json` (copy the newest one for the shape).
+1. Add or edit `releases/<id>.json` (copy the newest one for the shape).
 2. Run `python3 tools/build_feed.py` and commit both files.
 3. Push to `main`.
 
