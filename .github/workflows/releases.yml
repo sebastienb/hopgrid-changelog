@@ -1,0 +1,48 @@
+name: Releases
+
+# When a release file is added or changed: rebuild changelog.json (what the app and
+# hopgrid.app read) and keep one GitHub Release per release file.
+on:
+  push:
+    branches: [main]
+    paths: ["releases/**", "tools/**", ".github/workflows/releases.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build changelog.json
+        run: |
+          python3 tools/build_feed.py
+          if ! git diff --quiet -- changelog.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add changelog.json
+            git commit -m "Rebuild changelog.json from the release files"
+            git push
+          fi
+
+      - name: Keep a GitHub Release per release file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/build_feed.py --list | while IFS=$'\t' read -r id title channel; do
+            python3 tools/build_feed.py --notes "$id" > notes.md
+            flags=()
+            if [ "$channel" = "beta" ]; then flags+=(--prerelease); fi
+            if gh release view "$id" > /dev/null 2>&1; then
+              gh release edit "$id" --title "$title" --notes-file notes.md "${flags[@]}"
+            else
+              gh release create "$id" --target "$GITHUB_SHA" --title "$title" --notes-file notes.md "${flags[@]}"
+            fi
+          done

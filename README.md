@@ -13,12 +13,25 @@ The app's source code is not in this repository.
 
 ## For maintainers
 
-`changelog.json` is what the app and the website show. hopgrid.app passes it on from this
-repository's `main` branch, so a push is live within a few minutes.
+Every release is one file in `releases/`, named `<id>.json`. Files are added, not replaced, so
+the folder is the whole history. `changelog.json`, which the app and the website read, is built
+from them by `tools/build_feed.py` and is never edited by hand. hopgrid.app passes it on from
+this repository's `main` branch, so a push is live within a few minutes. A GitHub Action
+rebuilds the file if a push forgot to, and keeps one GitHub Release per release file.
 
-- Add a release at the top of `releases` once its build is on TestFlight or the App Store,
-  with the build's real number. The app shows a release only on that build or a newer one.
-- `id` never changes once published: the app uses it to know which release it has shown.
+To publish a release:
+
+1. Add `releases/<id>.json` (copy the newest one for the shape).
+2. Run `python3 tools/build_feed.py` and commit both files.
+3. Push to `main`.
+
+In a release file:
+
+- `id` never changes once published: the app uses it to know which release it has shown, and
+  which one it is itself. The app carries a copy of its own entry under the same `id`.
+- `build` is the first build that has these changes. An app on that build or a newer one lists
+  the release as its own; an app on an older build shows it as an update that is out. It may
+  be corrected here after the build is known.
 - `channel` is `beta` (TestFlight) or `release` (App Store). App Store users see only
   `release` entries.
 - `featured: true` makes the app show the release by itself after the update. Leave it out

@@ -1,0 +1,120 @@
+{
+  "id": "0.1-beta-2026-12-03",
+  "version": "0.1",
+  "build": 98,
+  "date": "2026-12-03",
+  "channel": "beta",
+  "featured": true,
+  "headline": "Offline maps, blocking, quick actions and sensor readings, and a much faster app with a large history.",
+  "sections": [
+    {
+      "kind": "new",
+      "items": [
+        {
+          "title": "Offline maps",
+          "text": "Save the map of an area in Settings › Offline Maps and it keeps working with no phone signal, in every map style, down to street level. Include Hill Shading to keep the hills shaded too."
+        },
+        {
+          "title": "Terrain",
+          "text": "Turn on Terrain in Settings › Map to shade hills and valleys on every map, so you can see the ridges between you and a repeater."
+        },
+        {
+          "title": "Quick Actions",
+          "text": "A plus button beside the message field sends what you send often with one tap: your location, a test ping, and messages of your own. Edit them in Settings › Quick Actions."
+        },
+        {
+          "title": "Send your location",
+          "text": "Location in the plus menu shows a preview first. Choose your iPhone's position or your radio's, and how exact it is, before anything is sent."
+        },
+        {
+          "title": "Readings",
+          "text": "The Nodes tab opens on Readings: battery and temperature for your own radio, and the latest sensor readings of each node you pin. A node's page has Request Telemetry and Pin to Readings."
+        },
+        {
+          "title": "Block people and words",
+          "text": "Block someone from their details or a chat's menu. In Settings › Blocked, add words or phrases to hide channel messages and room posts that contain them, everywhere or on one channel. A switch hides machine-made names like the ones spam bots use."
+        },
+        {
+          "title": "A region for each channel",
+          "text": "Tap a channel's name to choose the region its messages are sent under: your radio's default, a region of its own, or none. Needs radio firmware 1.10 or later."
+        },
+        {
+          "title": "Tap a #channel in a message",
+          "text": "A hashtag channel named in a message is underlined. Tap it to open the channel, or to join it if your radio doesn't have it yet."
+        },
+        {
+          "title": "Share a node",
+          "text": "Long-press a node and choose Share to show it as a QR code or send a link, so someone else can add it without waiting to hear its advert."
+        },
+        {
+          "title": "Post to a channel with Siri",
+          "text": "\"Post to the test channel in Hopgrid\". Siri reads the message back and asks before it posts. There is a Post to Channel shortcut too."
+        },
+        {
+          "title": "What's New",
+          "text": "Release notes like these, in Settings › About › What's New and at hopgrid.app/changelog."
+        }
+      ]
+    },
+    {
+      "kind": "improved",
+      "items": [
+        {
+          "title": "New maps",
+          "text": "Every map is now drawn from OpenStreetMap data, with Standard, Muted and Bright styles that turn dark with the app. Satellite, Hybrid and 3D Terrain are gone."
+        },
+        {
+          "title": "Fast with a large history",
+          "text": "A conversation opens on its newest messages and loads earlier ones as you scroll up. Lists, unread counts and the badge keep up with thousands of messages and hundreds of nodes."
+        },
+        {
+          "text": "A direct message that needed several tries shows the whole time it took and how many tries (\"Delivered in 41.0 s, 5 tries\")."
+        },
+        {
+          "text": "Searching Nodes also finds nodes your filters hide."
+        },
+        {
+          "text": "The repeaters named in a message's details open that repeater's page."
+        },
+        {
+          "text": "Tap a message beside the routes map, or Replay, and the map goes to that route and follows it."
+        },
+        {
+          "text": "Hashtag channels read like the Public channel: \"#hut-news\" shows as \"# Hut News\"."
+        },
+        {
+          "text": "Mute is now Block, and muted names are in Settings › Blocked."
+        },
+        {
+          "text": "With a hardware keyboard, Return sends the message and Shift-Return starts a new line."
+        }
+      ]
+    },
+    {
+      "kind": "fixed",
+      "items": [
+        {
+          "text": "Letters no longer show up late while you type in a long or busy conversation."
+        },
+        {
+          "text": "A reply no longer lands below the visible part of the conversation."
+        },
+        {
+          "text": "A dictated message no longer stays in the field after it is sent."
+        },
+        {
+          "text": "Connecting to a radio that holds hundreds of contacts no longer freezes the app."
+        }
+      ]
+    }
+  ],
+  "testing": [
+    "Save an offline map area, turn on Airplane Mode and check the maps still draw.",
+    "Block a word that appears on a busy channel and check its messages disappear and stop notifying.",
+    "Open your largest channel and type a message: it should open and type without delay.",
+    "Send your location from the plus button and check the preview matches what arrives.",
+    "Pin a node to Readings and request its telemetry.",
+    "In CarPlay, ask Siri to read your Hopgrid messages, then send us Settings › About › Diagnostics (Siri & CarPlay).",
+    "Dictate a message, send it, and check the field is empty afterwards."
+  ]
+}
