@@ -2,6 +2,33 @@
   "schema": 1,
   "releases": [
     {
+      "id": "0.1-beta-2026-12-04",
+      "version": "0.1",
+      "build": 105,
+      "date": "2026-12-04",
+      "channel": "beta",
+      "headline": "Two fixes from your feedback: the top of the Nodes tab on narrower iPhones, and long repeater passwords.",
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "title": "Nodes: the buttons at the top no longer overlap",
+              "text": "On iPhones narrower than the Pro Max, the radio status, the Readings, List and Map switch and the map's buttons ran into each other. The status button on the Nodes tab now shows the battery as a symbol only, and with larger text sizes the switch moves just under the bar."
+            },
+            {
+              "title": "Long repeater passwords",
+              "text": "A repeater or room password longer than 15 characters now logs you in. A repeater keeps only the first 15 characters of its password, and Hopgrid used to refuse anything longer."
+            }
+          ]
+        }
+      ],
+      "testing": [
+        "Open Nodes and switch between Readings, List and Map: nothing at the top should touch or overlap.",
+        "If a repeater or room refused a long password before, log in again."
+      ]
+    },
+    {
       "id": "0.1-beta-2026-12-03",
       "version": "0.1",
       "build": 98,
