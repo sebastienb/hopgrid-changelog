@@ -1,0 +1,50 @@
+{
+  "id": "0.1-beta-2026-12-05",
+  "version": "0.1",
+  "build": 110,
+  "date": "2026-12-05",
+  "channel": "beta",
+  "headline": "Charts and maps in Readings, and requests that recover from a dead route.",
+  "sections": [
+    {
+      "kind": "new",
+      "items": [
+        {
+          "title": "Charts and maps in Readings",
+          "text": "Tap Edit on a Readings card and show any reading as a chart of the values your iPhone has received, with a lowest and highest you can set. A position can show on a map with the trail of where the node was before."
+        }
+      ]
+    },
+    {
+      "kind": "improved",
+      "items": [
+        {
+          "title": "Readings refresh when you open them",
+          "text": "Pinned nodes that haven't answered in the last 15 minutes are asked when you open Readings, one at a time."
+        },
+        {
+          "title": "The signal bars always show your radio",
+          "text": "The bars at the top now show the Bluetooth signal between your iPhone and your radio on every screen. In a chat they used to show the other person's signal and looked empty."
+        },
+        {
+          "title": "Rooms, repeaters and readings recover from a dead route",
+          "text": "When joining a room, logging in to a repeater or asking a node for its readings gets no answer along the stored route, Hopgrid forgets that route and tries once more by flood, as it already did for direct messages."
+        }
+      ]
+    },
+    {
+      "kind": "fixed",
+      "items": [
+        {
+          "text": "A Readings card's \"Updated 2 min ago\" no longer stays as it was first shown. It now keeps counting."
+        }
+      ]
+    }
+  ],
+  "testing": [
+    "Nodes › Readings: tap Edit on a card, set a reading to Chart and change its lowest and highest. Set a Position to Map.",
+    "Leave Readings for more than 15 minutes and come back: pinned nodes should be asked by themselves, and each card's Updated time should be right.",
+    "Open a direct chat: the signal bars at the top should match the ones on the Chats list.",
+    "Join a room or log in to a repeater you reach through other repeaters. If it fails, tell us what the message said."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "0.1-beta-2026-12-04b",
+  "version": "0.1",
+  "build": 110,
+  "date": "2026-12-04",
+  "channel": "beta",
+  "headline": "What's New now tells you when a newer version of Hopgrid is out.",
+  "sections": [
+    {
+      "kind": "new",
+      "items": [
+        {
+          "title": "See when an update is out",
+          "text": "Settings › About › What's New shows the notes for the version on your iPhone. When a newer version is out, a card at the top says so, shows what it brings and opens TestFlight or the App Store to update."
+        }
+      ]
+    },
+    {
+      "kind": "improved",
+      "items": [
+        {
+          "text": "After an update that skips a version, the notes of a large release you have not seen yet still open once by themselves, also when a smaller release came after it."
+        }
+      ]
+    }
+  ],
+  "testing": [
+    "Open Settings › About › What's New: the newest notes listed should be for this build.",
+    "When the next build is out, open What's New before updating: a card at the top should say an update is available and open TestFlight."
+  ]
+}
