@@ -11,7 +11,23 @@
       "items": [
         {
           "title": "Charts and maps in Readings",
-          "text": "Tap Edit on a Readings card and show any reading as a chart of the values your iPhone has received, with a lowest and highest you can set. A position can show on a map with the trail of where the node was before."
+          "text": "Show any reading on a Readings card as a chart of the values your iPhone has received. A position can show on a map, with the trail of where the node was before.",
+          "media": {
+            "path": "media/110/readings-chart-map.jpg",
+            "alt": "A Readings card for the Ridge Top repeater with a battery chart, its position on a map with a trail, and a temperature chart. Demo data.",
+            "width": 1206,
+            "height": 2622
+          }
+        },
+        {
+          "title": "Choose how each reading shows",
+          "text": "Tap Edit on a card and pick Number or Chart for each reading, with a lowest and highest you can set. They start as a guess for that kind of sensor. A position can be Coordinates or Map. Pinning a node opens these choices right away.",
+          "media": {
+            "path": "media/110/readings-edit.jpg",
+            "alt": "A Readings card's choices: Battery set to Chart, with a lowest of 3 volts and a highest of 4.2 volts. Demo data.",
+            "width": 1206,
+            "height": 2622
+          }
         }
       ]
     },
