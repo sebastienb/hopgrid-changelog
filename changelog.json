@@ -2,6 +2,38 @@
   "schema": 1,
   "releases": [
     {
+      "id": "0.2-2026-12-06",
+      "version": "0.2",
+      "build": 111,
+      "date": "2026-12-06",
+      "channel": "release",
+      "headline": "CarPlay reads and sends your messages again on iOS 27.",
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "title": "CarPlay reads your messages",
+              "text": "Tap a chat or channel with unread messages in the car and Siri reads them, then marks them read. On iOS 27 the tap ended in \"something went wrong\"."
+            },
+            {
+              "title": "Send a message with Siri in CarPlay",
+              "text": "Tap a chat, say your message and Siri sends it through your radio. Hopgrid no longer closes when you do."
+            },
+            {
+              "title": "More room at the top of Nodes",
+              "text": "On some iPhones the Readings, List and Map switch touched the radio status and the map's buttons. It now keeps one width, with a gap on each side."
+            }
+          ]
+        }
+      ],
+      "testing": [
+        "In CarPlay, tap a chat or channel with unread messages: Siri should read them.",
+        "In CarPlay, tap a chat and dictate a message: it should show in the chat on your iPhone. If Siri says it was sent and it does not show, send us Settings › About › Diagnostics.",
+        "Open Nodes and switch between Readings, List and Map: nothing at the top should touch or overlap."
+      ]
+    },
+    {
       "id": "0.1-beta-2026-12-05",
       "version": "0.1",
       "build": 110,
