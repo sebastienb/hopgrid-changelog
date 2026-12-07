@@ -1,0 +1,50 @@
+{
+  "id": "0.3-2026-12-06",
+  "version": "0.3",
+  "build": 112,
+  "date": "2026-12-06",
+  "channel": "release",
+  "headline": "Connect to your radio over Wi-Fi, and set up its Wi-Fi from Hopgrid.",
+  "sections": [
+    {
+      "kind": "new",
+      "items": [
+        {
+          "title": "Connect over Wi-Fi",
+          "text": "In the Connect sheet, Connect over Wi-Fi lists the MeshCore radios found on your network; tap one to connect. A radio that does not announce itself can be reached by its address and port. The radio needs Wi-Fi firmware. Over Wi-Fi, messages arrive only while Hopgrid is open, and the link is not encrypted: use a network you trust."
+        },
+        {
+          "title": "Put your radio on Wi-Fi from Hopgrid",
+          "text": "Radio › Radio Settings › Wi-Fi sets the network name and password on a radio with Wi-Fi firmware, restarts it and shows when it has joined. You can also turn the radio's Wi-Fi off or make it forget the network."
+        },
+        {
+          "title": "See and switch the link on the Radio tab",
+          "text": "The Radio tab says whether Hopgrid reaches the radio over Bluetooth or Wi-Fi and which Wi-Fi network the radio is on, with a button to switch between the two."
+        },
+        {
+          "title": "Same chats over either link",
+          "text": "A Wi-Fi radio is remembered in My Radios with its address, Hopgrid reconnects to it when you open the app, and its chats are the ones you have over Bluetooth."
+        }
+      ]
+    },
+    {
+      "kind": "fixed",
+      "items": [
+        {
+          "title": "Opening Hopgrid no longer pauses what you are playing",
+          "text": "A video in Picture in Picture or music from another app keeps playing when Hopgrid opens."
+        },
+        {
+          "title": "Restart Radio without a false error",
+          "text": "Some radios restart before confirming the command. Hopgrid now takes that as the restart it is."
+        }
+      ]
+    }
+  ],
+  "testing": [
+    "With a radio on Wi-Fi firmware: Radio › Radio Settings › Wi-Fi, set your network and tap Save and Restart Radio. The status should read Joined after the restart.",
+    "On the Radio tab, tap Switch to Wi-Fi, then Switch to Bluetooth: your chats should be the same over both, and the status button shows a Wi-Fi symbol while on Wi-Fi.",
+    "Over Wi-Fi, send and receive a direct message, then restart the radio: Hopgrid should reconnect by itself.",
+    "Play a video in Picture in Picture or music, then open Hopgrid: it should keep playing."
+  ]
+}
